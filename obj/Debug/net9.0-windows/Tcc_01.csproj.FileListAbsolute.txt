@@ -65,7 +65,6 @@ C:\Users\daito.WELLINTON_BOOK\Source\Repos\Tcc_Atual\Tcc_01\obj\Debug\net9.0-win
 C:\Users\daito.WELLINTON_BOOK\Source\Repos\Tcc_Atual\Tcc_01\obj\Debug\net9.0-windows\Tcc_01.AssemblyInfoInputs.cache
 C:\Users\daito.WELLINTON_BOOK\Source\Repos\Tcc_Atual\Tcc_01\obj\Debug\net9.0-windows\Tcc_01.AssemblyInfo.cs
 C:\Users\daito.WELLINTON_BOOK\Source\Repos\Tcc_Atual\Tcc_01\obj\Debug\net9.0-windows\Tcc_01.csproj.CoreCompileInputs.cache
-C:\Users\daito.WELLINTON_BOOK\Source\Repos\Tcc_Atual\Tcc_01\obj\Debug\net9.0-windows\Tcc_01.sourcelink.json
 C:\Users\daito.WELLINTON_BOOK\Source\Repos\Tcc_Atual\Tcc_01\obj\Debug\net9.0-windows\Tcc_01.csproj.Up2Date
 C:\Users\daito.WELLINTON_BOOK\Source\Repos\Tcc_Atual\Tcc_01\obj\Debug\net9.0-windows\Tcc_01.dll
 C:\Users\daito.WELLINTON_BOOK\Source\Repos\Tcc_Atual\Tcc_01\obj\Debug\net9.0-windows\refint\Tcc_01.dll
@@ -73,3 +72,5 @@ C:\Users\daito.WELLINTON_BOOK\Source\Repos\Tcc_Atual\Tcc_01\obj\Debug\net9.0-win
 C:\Users\daito.WELLINTON_BOOK\Source\Repos\Tcc_Atual\Tcc_01\obj\Debug\net9.0-windows\Tcc_01.genruntimeconfig.cache
 C:\Users\daito.WELLINTON_BOOK\Source\Repos\Tcc_Atual\Tcc_01\obj\Debug\net9.0-windows\ref\Tcc_01.dll
 C:\Users\daito.WELLINTON_BOOK\Source\Repos\Tcc_Atual\Tcc_01\obj\Debug\net9.0-windows\Tcc_01.PerfilProfessor.resources
+C:\Users\daito.WELLINTON_BOOK\Source\Repos\Tcc_Atual\Tcc_01\obj\Debug\net9.0-windows\Tcc_01.TelaCurricularAluno.resources
+C:\Users\daito.WELLINTON_BOOK\Source\Repos\Tcc_Atual\Tcc_01\obj\Debug\net9.0-windows\Tcc_01.TelaCurricularProfessor.resources

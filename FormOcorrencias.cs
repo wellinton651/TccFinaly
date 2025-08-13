@@ -1,6 +1,7 @@
 ﻿using MySql.Data.MySqlClient;
 using System;
 using System.Data;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace Tcc_01
@@ -14,22 +15,59 @@ namespace Tcc_01
             InitializeComponent();
             _idProfessor = idProfessor;
 
+            // Configurações do DataGridView
+            ConfigurarDataGridView();
+
+            // Carregar dados iniciais
             CarregarAlunos();
             CarregarTiposOcorrencia();
             CarregarOcorrencias();
-
-            dgvOcorrencias.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvOcorrencias.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10, FontStyle.Bold);
-            dgvOcorrencias.ColumnHeadersDefaultCellStyle.BackColor = Color.LightGray;
-            dgvOcorrencias.EnableHeadersVisualStyles = false;
-            dgvOcorrencias.DefaultCellStyle.Font = new Font("Segoe UI", 9);
-            dgvOcorrencias.DefaultCellStyle.BackColor = Color.White;
-            dgvOcorrencias.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(240, 240, 240);
         }
 
-
-        private void FormOcorrencias_Load(object sender, EventArgs e)
+        private void ConfigurarDataGridView()
         {
+            // Configuração básica
+            dgvOcorrencias.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+
+            dgvOcorrencias.ReadOnly = true;
+            dgvOcorrencias.MultiSelect = false;
+            dgvOcorrencias.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvOcorrencias.RowHeadersVisible = false;
+
+            // Estilo das células
+            dgvOcorrencias.DefaultCellStyle.Font = new Font("Segoe UI", 9);
+            dgvOcorrencias.DefaultCellStyle.BackColor = Color.White;
+            dgvOcorrencias.DefaultCellStyle.ForeColor = Color.FromArgb(64, 64, 64);
+            dgvOcorrencias.DefaultCellStyle.SelectionBackColor = Color.FromArgb(38, 174, 224);
+            dgvOcorrencias.DefaultCellStyle.SelectionForeColor = Color.White;
+
+            // Estilo das linhas alternadas
+            dgvOcorrencias.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(248, 248, 248);
+            dgvOcorrencias.AlternatingRowsDefaultCellStyle.ForeColor = Color.FromArgb(64, 64, 64);
+
+            // Estilo do cabeçalho
+            dgvOcorrencias.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI Semibold", 10, FontStyle.Bold);
+            dgvOcorrencias.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(38, 174, 224);
+            dgvOcorrencias.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dgvOcorrencias.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dgvOcorrencias.EnableHeadersVisualStyles = false;
+
+            // Borda do cabeçalho
+            dgvOcorrencias.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+            dgvOcorrencias.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvOcorrencias.ColumnHeadersHeight = 35;
+
+            // Linhas de grade
+            dgvOcorrencias.GridColor = Color.FromArgb(224, 224, 224);
+            dgvOcorrencias.BorderStyle = BorderStyle.None;
+
+            // Altura das linhas
+            dgvOcorrencias.RowTemplate.Height = 28;
+
+            // Habilitar rolagem suave
+            dgvOcorrencias.ScrollBars = ScrollBars.Both;
+
+            // Melhorar performance para muitos dados
 
         }
 
@@ -92,32 +130,29 @@ namespace Tcc_01
                     conn.Open();
 
                     string query = @"
-    SELECT a.nome AS Aluno,
-           t.descricao AS Tipo,
-           o.data_ocorrencias AS DataOcorrencia,
-           o.descricao AS Descricao
-    FROM ocorrencias o
-    INNER JOIN alunos a ON o.id_aluno = a.id_aluno
-    INNER JOIN tipos_ocorrencia t ON o.id_tipo = t.id_tipo
-    WHERE o.id_professor = @idProfessor
-      AND (@idAluno IS NULL OR o.id_aluno = @idAluno)
-      AND (@idTipo IS NULL OR o.id_tipo = @idTipo)
-    ORDER BY o.data_ocorrencias DESC";
-
+                        SELECT a.nome AS Aluno,
+                               t.descricao AS Tipo,
+                               o.data_ocorrencias AS DataOcorrencia,
+                               o.descricao AS Descricao
+                        FROM ocorrencias o
+                        INNER JOIN alunos a ON o.id_aluno = a.id_aluno
+                        INNER JOIN tipos_ocorrencia t ON o.id_tipo = t.id_tipo
+                        WHERE o.id_professor = @idProfessor
+                          AND (@idAluno IS NULL OR o.id_aluno = @idAluno)
+                          AND (@idTipo IS NULL OR o.id_tipo = @idTipo)
+                        ORDER BY o.data_ocorrencias DESC";
 
                     using (var cmd = new MySqlCommand(query, conn))
                     {
                         cmd.Parameters.AddWithValue("@idProfessor", _idProfessor);
-                        cmd.Parameters.AddWithValue("@idAluno", cmbAluno.SelectedValue == null ? (object)DBNull.Value : cmbAluno.SelectedValue);
-                        cmd.Parameters.AddWithValue("@idTipo", cmbTipo.SelectedValue == null ? (object)DBNull.Value : cmbTipo.SelectedValue);
+                        cmd.Parameters.AddWithValue("@idAluno", cmbAluno.SelectedValue ?? (object)DBNull.Value);
+                        cmd.Parameters.AddWithValue("@idTipo", cmbTipo.SelectedValue ?? (object)DBNull.Value);
 
                         MySqlDataAdapter da = new MySqlDataAdapter(cmd);
                         DataTable dt = new DataTable();
                         da.Fill(dt);
 
                         dgvOcorrencias.DataSource = dt;
-                        dgvOcorrencias.ReadOnly = true;
-                        dgvOcorrencias.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
                     }
                 }
             }
@@ -127,12 +162,21 @@ namespace Tcc_01
             }
         }
 
-        // private void btnSalvar_Click(object sender, EventArgs e)
-
-
         private void btnFiltrar_Click(object sender, EventArgs e)
         {
-            CarregarOcorrencias();
+        }
+
+        private void btnSalvar_Click(object sender, EventArgs e)
+        {
+           
+        }
+
+        private void btnVoltarTelaProf_Click(object sender, EventArgs e)
+        {
+            var usuario = new UsuarioLogado { };
+            var tela = new TelaProfessor(usuario);
+            tela.Show();
+            this.Close();
         }
 
         private void btnSalvar_Click_1(object sender, EventArgs e)
@@ -147,7 +191,7 @@ namespace Tcc_01
             {
                 using (var conn = ConexaoBD.ObterConexao())
                 {
-                    conn.Open(); // ← ESSA LINHA FALTAVA
+                    conn.Open();
 
                     var cmd = new MySqlCommand(
                         "INSERT INTO ocorrencias (id_aluno, data_ocorrencias, descricao, id_tipo, id_professor) " +
@@ -174,24 +218,16 @@ namespace Tcc_01
             }
         }
 
-        private void dgvOcorrencias_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-            dgvOcorrencias.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;  // Colunas preenchem toda largura
-            dgvOcorrencias.RowHeadersVisible = false;                                  // Esconde cabeçalho da linha (lado esquerdo)
-            dgvOcorrencias.AllowUserToResizeColumns = false;                          // Bloqueia redimensionar colunas
-            dgvOcorrencias.AllowUserToResizeRows = false;                             // Bloqueia redimensionar linhas
-            dgvOcorrencias.AllowUserToAddRows = false;                                // Remove linha em branco para adicionar
-            dgvOcorrencias.AllowUserToDeleteRows = false;                             // Evita excluir linhas via grid
-            dgvOcorrencias.MultiSelect = false;                                       // Seleciona só 1 linha por vez (opcional)
-            dgvOcorrencias.SelectionMode = DataGridViewSelectionMode.FullRowSelect;   // Seleciona a linha inteira
-        }
+        private void dgvOcorrencias_CellContentClick(object sender, EventArgs e)
+        { }
 
-        private void btnVoltarTelaProf_Click(object sender, EventArgs e)
+        private void FormOcorrencias_Load(object sender, EventArgs e)
+        { }
+
+        private void btnAtualizar_Click(object sender, EventArgs e)
         {
-            var usuario = new UsuarioLogado { Id = 1, Nome = "", Tipo = "" };
-            var tela = new TelaProfessor(usuario);
-            tela.Show();
-            this.Close();
+            CarregarOcorrencias();
+
         }
     }
 }

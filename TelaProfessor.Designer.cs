@@ -79,6 +79,7 @@
             programaçãoCurricularToolStripMenuItem1.Name = "programaçãoCurricularToolStripMenuItem1";
             programaçãoCurricularToolStripMenuItem1.Size = new Size(161, 20);
             programaçãoCurricularToolStripMenuItem1.Text = "Programação Curricular";
+            programaçãoCurricularToolStripMenuItem1.Click += programaçãoCurricularToolStripMenuItem1_Click;
             // 
             // suasTarefasToolStripMenuItem1
             // 
@@ -113,7 +114,7 @@
             // temaEscuroToolStripMenuItem1
             // 
             temaEscuroToolStripMenuItem1.Name = "temaEscuroToolStripMenuItem1";
-            temaEscuroToolStripMenuItem1.Size = new Size(180, 22);
+            temaEscuroToolStripMenuItem1.Size = new Size(173, 22);
             temaEscuroToolStripMenuItem1.Text = "Temas Escuro";
             temaEscuroToolStripMenuItem1.Click += temaEscuroToolStripMenuItem1_Click;
             // 
@@ -121,7 +122,7 @@
             // 
             modoDaltônicoToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { fontePequenaToolStripMenuItem, fonteMédiaToolStripMenuItem, fonteGrandeToolStripMenuItem });
             modoDaltônicoToolStripMenuItem.Name = "modoDaltônicoToolStripMenuItem";
-            modoDaltônicoToolStripMenuItem.Size = new Size(180, 22);
+            modoDaltônicoToolStripMenuItem.Size = new Size(173, 22);
             modoDaltônicoToolStripMenuItem.Text = "Tamanho da Fonte";
             // 
             // fontePequenaToolStripMenuItem
@@ -148,7 +149,7 @@
             // RedefinirSenha
             // 
             RedefinirSenha.Name = "RedefinirSenha";
-            RedefinirSenha.Size = new Size(180, 22);
+            RedefinirSenha.Size = new Size(173, 22);
             RedefinirSenha.Click += RedefinirSenha_Click;
             // 
             // perfilToolStripMenuItem

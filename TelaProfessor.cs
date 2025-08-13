@@ -11,7 +11,11 @@ namespace Tcc_01
         private string nomeProfessor;
         public UsuarioLogado usuario;
 
-
+        // --- NOVO construtor padrão ---
+        public TelaProfessor()
+            : this(new UsuarioLogado { Id = 0, Nome = "Professor", Tipo = "Professor" })
+        {
+        }
 
         public TelaProfessor(UsuarioLogado usuarioLogado)
         {
@@ -22,24 +26,25 @@ namespace Tcc_01
             this.idProfessor = this.usuario.Id;
             this.nomeProfessor = this.usuario.Nome ?? string.Empty;
 
-
             // aplicar tema / inicializações
             try { Tema.Aplicar(this); } catch { /* se não usar Tema, ignore */ }
 
             this.Text = $"Tela do Professor - {this.nomeProfessor}";
         }
 
-        // --- Sobrecarga compatível: TelaProfessor(int id, string nome) ---
         public TelaProfessor(int id, string nome)
             : this(new UsuarioLogado { Id = id, Nome = nome, Tipo = "Professor" })
         {
         }
 
-        // --- Sobrecarga compatível: TelaProfessor(int id, string nome, UsuarioLogado usuarioLogado) ---
         public TelaProfessor(int id, string nome, UsuarioLogado usuarioLogado)
             : this(usuarioLogado ?? new UsuarioLogado { Id = id, Nome = nome, Tipo = "Professor" })
         {
         }
+
+
+
+    // resto do código...
 
 
         private void temaEscuroToolStripMenuItem1_Click(object sender, EventArgs e)
@@ -91,6 +96,13 @@ namespace Tcc_01
         {
             PerfilProfessor perfilForm = new PerfilProfessor(idProfessor);
             perfilForm.Show();
+            this.Hide();
+        }
+
+        private void programaçãoCurricularToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            TelaCurricularProfessor telaCurricular = new TelaCurricularProfessor(idProfessor);
+            telaCurricular.Show();
             this.Hide();
         }
     }

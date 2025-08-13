@@ -16,6 +16,12 @@
     <Compile Update="PerfilProfessor.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="TelaCurricularAluno.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="TelaCurricularProfessor.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="TelaProfessor.cs">
       <SubType>Form</SubType>
     </Compile>

@@ -32,12 +32,13 @@
             cmbTipo = new ComboBox();
             dateTimePicker1 = new DateTimePicker();
             txtDescrição = new TextBox();
-            btnSalvar = new Button();
+            btnCadastrar = new Button();
             dgvOcorrencias = new DataGridView();
             label1 = new Label();
             label2 = new Label();
             label3 = new Label();
             btnVoltarTelaProf = new Button();
+            btnAtualizar = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvOcorrencias).BeginInit();
             SuspendLayout();
             // 
@@ -71,15 +72,15 @@
             txtDescrição.Size = new Size(260, 23);
             txtDescrição.TabIndex = 3;
             // 
-            // btnSalvar
+            // btnCadastrar
             // 
-            btnSalvar.Location = new Point(465, 113);
-            btnSalvar.Name = "btnSalvar";
-            btnSalvar.Size = new Size(75, 23);
-            btnSalvar.TabIndex = 4;
-            btnSalvar.Text = "Salvar";
-            btnSalvar.UseVisualStyleBackColor = true;
-            btnSalvar.Click += btnSalvar_Click_1;
+            btnCadastrar.Location = new Point(152, 376);
+            btnCadastrar.Name = "btnCadastrar";
+            btnCadastrar.Size = new Size(75, 23);
+            btnCadastrar.TabIndex = 4;
+            btnCadastrar.Text = "Salvar";
+            btnCadastrar.UseVisualStyleBackColor = true;
+            btnCadastrar.Click += btnSalvar_Click_1;
             // 
             // dgvOcorrencias
             // 
@@ -88,7 +89,6 @@
             dgvOcorrencias.Name = "dgvOcorrencias";
             dgvOcorrencias.Size = new Size(618, 169);
             dgvOcorrencias.TabIndex = 5;
-            dgvOcorrencias.CellContentClick += dgvOcorrencias_CellContentClick;
             // 
             // label1
             // 
@@ -127,17 +127,28 @@
             btnVoltarTelaProf.UseVisualStyleBackColor = true;
             btnVoltarTelaProf.Click += btnVoltarTelaProf_Click;
             // 
+            // btnAtualizar
+            // 
+            btnAtualizar.Location = new Point(321, 376);
+            btnAtualizar.Name = "btnAtualizar";
+            btnAtualizar.Size = new Size(75, 23);
+            btnAtualizar.TabIndex = 10;
+            btnAtualizar.Text = "Atualizar";
+            btnAtualizar.UseVisualStyleBackColor = true;
+            btnAtualizar.Click += btnAtualizar_Click;
+            // 
             // FormOcorrencias
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnAtualizar);
             Controls.Add(btnVoltarTelaProf);
             Controls.Add(label3);
             Controls.Add(label2);
             Controls.Add(label1);
             Controls.Add(dgvOcorrencias);
-            Controls.Add(btnSalvar);
+            Controls.Add(btnCadastrar);
             Controls.Add(txtDescrição);
             Controls.Add(dateTimePicker1);
             Controls.Add(cmbTipo);
@@ -157,11 +168,12 @@
         private ComboBox cmbTipo;
         private DateTimePicker dateTimePicker1;
         private TextBox txtDescrição;
-        private Button btnSalvar;
+        private Button btnCadastrar;
         private DataGridView dgvOcorrencias;
         private Label label1;
         private Label label2;
         private Label label3;
         private Button btnVoltarTelaProf;
+        private Button btnAtualizar;
     }
 }
