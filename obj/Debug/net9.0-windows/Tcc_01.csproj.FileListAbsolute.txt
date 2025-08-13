@@ -74,3 +74,4 @@ C:\Users\daito.WELLINTON_BOOK\Source\Repos\Tcc_Atual\Tcc_01\obj\Debug\net9.0-win
 C:\Users\daito.WELLINTON_BOOK\Source\Repos\Tcc_Atual\Tcc_01\obj\Debug\net9.0-windows\Tcc_01.PerfilProfessor.resources
 C:\Users\daito.WELLINTON_BOOK\Source\Repos\Tcc_Atual\Tcc_01\obj\Debug\net9.0-windows\Tcc_01.TelaCurricularAluno.resources
 C:\Users\daito.WELLINTON_BOOK\Source\Repos\Tcc_Atual\Tcc_01\obj\Debug\net9.0-windows\Tcc_01.TelaCurricularProfessor.resources
+C:\Users\daito.WELLINTON_BOOK\Source\Repos\Tcc_Atual\Tcc_01\obj\Debug\net9.0-windows\Tcc_01.sourcelink.json
